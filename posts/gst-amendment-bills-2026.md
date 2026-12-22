@@ -36,7 +36,7 @@ The direction is right. An honest business that makes a small mistake should not
 
 But the relief is for businesses with clean records. If your invoices, returns and e-way bills do not match, a softer penalty will not save you from the tax and interest. I would use the next three months to clean up the books, not to relax.
 
-As someone trained in both accounts and law, I would also wait for the final wording. A summary tells you the intention. The section tells you the condition.
+I would also wait for the final wording. A summary tells you the intention. The section tells you the condition.
 </div>
 
 ## What to do now

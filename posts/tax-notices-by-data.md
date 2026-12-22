@@ -41,7 +41,7 @@ The old habit was to wait for a notice and then look for papers. That habit is n
 
 I also think a notice should be read as a question, not a verdict. Do not panic and pay, and do not ignore it. Find the exact figure being questioned, explain it with documents, and reply within the time given.
 
-From the legal side, the reply you file first often shapes everything that follows. A careless admission is hard to take back. Get help before replying, not after the order.
+The reply you file first often shapes everything that follows. A careless admission is hard to take back. Get help before replying, not after the order.
 </div>
 
 ## What to do now

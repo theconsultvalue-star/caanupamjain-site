@@ -70,7 +70,6 @@ def simple(path, title, desc, md):
 
 posts = load()
 have = {p["topic"] for p in posts}
-BY = S["name"] + (", " + S["credentials"] if S.get("credentials") else "")
 shutil.rmtree(OUT, ignore_errors=True)
 shutil.copytree(ROOT / "static", OUT)
 (OUT / "CNAME").write_text(S["domain"] + "\n")
@@ -111,13 +110,11 @@ for p in posts:
     others = [q for q in posts if q is not p][:3]
     more = f'<section class="more"><div class="in"><div class="top"><h2>More blogs</h2><a href="../blogs.html">See all blogs</a></div><div class="grid">{"".join(card(q, "../") for q in others)}</div></div></section>' if others else ""
     page(f"blogs/{p['slug']}.html", p["title"], p["summary"],
-         f'<div class="ahead"><div class="in"><p>{e(p["topic"])}, {nice(p["date"])}</p><h1>{e(p["title"])}</h1><p class="by">By {e(BY)}</p></div></div><div style="background:linear-gradient(var(--sky) 60%,#fff 60%)"><div class="leadimg" style="background:none"><img src="../images/{p["slug"]}.jpg" alt="{e(p["image_alt"])}" width="1200" height="630"></div></div>'
+         f'<div class="ahead"><div class="in"><p>{e(p["topic"])}, {nice(p["date"])}</p><h1>{e(p["title"])}</h1></div></div><div style="background:linear-gradient(var(--sky) 60%,#fff 60%)"><div class="leadimg" style="background:none"><img src="../images/{p["slug"]}.jpg" alt="{e(p["image_alt"])}" width="1200" height="630"></div></div>'
          f'<article class="in body">{p["html"]}{src}{dl}<div class="ask"><h2>Think it over</h2><p>{e(p["question"])}</p>{mail}<p><a href="https://wa.me/?text={quote(p["title"] + " " + link)}">Discuss this on WhatsApp</a></p></div><p class="note">Examples are made up and simplified. Views are personal. For education only, not professional advice.</p></article>{more}', p["slug"])
 
 contact = f"\n\n## Contact\n\nEmail: [{S['email']}](mailto:{S['email']})" if S.get("email") else ""
-simple("about.html", "About this site", "What this site covers and how each blog works.", f"""Written by **{BY}**.
-
-This site explains the money side of running a business in India: pricing, tenders, cash flow, tax, deals and capital spending.
+simple("about.html", "About this site", "What this site covers and how each blog works.", f"""This site explains the money side of running a business in India: pricing, tenders, cash flow, tax, deals and capital spending.
 
 Each blog answers one question. It works through an example in rupees, lists common mistakes and ends with a checklist you can use.
 
