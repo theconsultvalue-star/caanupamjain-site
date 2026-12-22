@@ -1,7 +1,7 @@
 ---
 title: Why profitable businesses run out of cash
 date: 2026-12-23
-image_alt: "A padlocked cash box holding ₹20 lakh beside a nearly empty wallet"
+image_alt: "Stacks of rupee coins locked in a glass box beside an empty wallet and one loose coin"
 topic: Grow a business
 summary: Growing from ₹10 lakh to ₹15 lakh of sales a month can lock up another ₹10 lakh. See where it goes.
 question: How many days do your customers really take to pay, and what have you tried to shorten it?

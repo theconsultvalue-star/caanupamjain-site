@@ -1,7 +1,7 @@
 ---
 title: Your first annual budget in one page
 date: 2026-12-30
-image_alt: "Bars showing sales down 10% and profit down 40%"
+image_alt: "Two pairs of bars, where the second pair drops far more than the first"
 topic: Strategy and capex
 summary: Six lines are enough to start. They also show how a 10% fall in sales can cut profit by 40%.
 question: Which cost in your business surprised you most this year?

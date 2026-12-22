@@ -1,14 +1,14 @@
 ---
 title: How to price a tender to win without losing money
 date: 2026-12-22
-image_alt: "Row of sealed bid envelopes with one marked ₹79.05 lakh pulled forward"
+image_alt: "White bid envelopes standing in a row, with one sealed in green pulled to the front"
 topic: Tenders and pricing
 summary: Find the lowest price you can afford and the highest price that can still win, with a worked ₹85 lakh example.
 question: Would you bid ₹79.05 lakh here, or hold out for your target price? What would change your mind?
 download: tender-pricing-and-price-to-win.xlsx
 download_label: Download the tender pricing sheet (Excel)
 ---
-The right tender price sits between two numbers: the lowest price you can afford and the highest price that can still win. This article finds both, using one made-up example.
+The right tender price sits between two numbers: the lowest price you can afford and the highest price that can still win. This blog finds both, using one made-up example.
 
 ## Find your true cost first
 

@@ -1,7 +1,7 @@
 ---
 title: "Markup and margin: the mix-up that eats your profit"
 date: 2026-12-22
-image_alt: "Two price stacks: a 25% markup gives a price of ₹1,000, a 25% margin gives ₹1,067"
+image_alt: "Two towers of equal navy cost blocks, one topped with a small blue profit block and the other with a taller green one"
 topic: Tenders and pricing
 summary: A 25% markup gives you only a 20% margin. On 10,000 units, that mix-up can cost ₹6.67 lakh.
 question: Do you set prices by markup or by margin? Have you checked what your real margin is?

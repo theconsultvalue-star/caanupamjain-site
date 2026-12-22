@@ -1,7 +1,7 @@
 ---
 title: How much money do you need to start a business?
 date: 2027-01-04
-image_alt: "A shop above ground costing ₹8 lakh, with ₹8.1 lakh of hidden money needs below ground"
+image_alt: "A small shop standing on four deep layers of blocks"
 topic: Start a business
 summary: A shop with an ₹8 lakh setup cost may need ₹16 lakh. Here is how to work out your own number.
 question: What cost did you miss when you started, or are you unsure about now?

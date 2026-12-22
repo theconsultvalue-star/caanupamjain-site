@@ -1,7 +1,7 @@
 ---
 title: Should you buy that machine? Payback, NPV and IRR made simple
 date: 2026-12-28
-image_alt: "A machine costing ₹20 lakh beside five yearly stacks of coins worth ₹6 lakh each"
+image_alt: "A machine with blue gears beside five stacks of coins that grow taller"
 topic: Strategy and capex
 summary: A ₹20 lakh machine saves ₹6 lakh a year. Three simple tests show whether it is worth buying.
 question: What is the last big purchase you made, and did it pay back as fast as you expected?
