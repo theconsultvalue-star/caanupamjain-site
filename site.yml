@@ -4,10 +4,11 @@ tagline: Understand the numbers. Make better business decisions.
 intro: Practical lessons on pricing, tenders, cash flow, deals and strategy for Indian business owners, worked out in rupees.
 # Add your public email here. The "Send your answer" links appear once it is filled.
 email: ""
+credentials: "LLB"
 topics:
+  - [News and views, "AI, GST and tax news, with a clear opinion on what it means"]
   - [Start a business, "Setup costs, break-even and the first year"]
   - [Grow a business, "Cash flow, funding and expansion"]
-  - [Tax insights, "Income tax and GST in plain language, coming soon"]
   - [Tenders and pricing, "Costing, margins and price to win"]
   - [Deals, "Valuation, due diligence, buying and selling"]
   - [Strategy and capex, "Budgets, payback, NPV and IRR"]

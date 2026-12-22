@@ -20,20 +20,20 @@ def load():
         p = yaml.safe_load(top)
         if p["topic"] not in [t[0] for t in S["topics"]]:
             sys.exit(f"{f.name}: topic '{p['topic']}' is not in site.yml")
-        if p.get("draft") or (p["date"] > TODAY and "--all" not in sys.argv):
+        if (p.get("draft") and "--drafts" not in sys.argv) or (p["date"] > TODAY and "--all" not in sys.argv):
             continue
         p["slug"] = f.stem
         if not (ROOT / "static/images" / f"{f.stem}.jpg").exists():
             sys.exit(f"{f.name}: every blog needs a picture. Add static/images/{f.stem}.jpg (1200 x 630)")
         if not p.get("image_alt"):
             sys.exit(f"{f.name}: add image_alt, one line describing the picture")
-        h = markdown.markdown(body, extensions=["tables", "sane_lists"])
+        h = markdown.markdown(body, extensions=["tables", "sane_lists", "md_in_html"])
         p["html"] = h.replace("₹ lakh", "₹&nbsp;lakh").replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
         posts.append(p)
     return sorted(posts, key=lambda p: (p["date"], p["slug"]), reverse=True)
 
 
-NAV = [("blogs.html", "Blogs"), ("index.html#topics", "Topics"), ("about.html", "About")]
+NAV = [("blogs.html", "Blogs"), ("blogs.html#news-and-views", "News"), ("index.html#topics", "Topics"), ("about.html", "About")]
 
 
 def page(path, title, desc, main, image="hero"):
@@ -41,7 +41,7 @@ def page(path, title, desc, main, image="hero"):
     full = f"{S['name']} | Business, tax and finance blogs" if path == "index.html" else f"{title} | {S['name']}"
     canon = URL + "/" + ("" if path == "index.html" else path)
     here = "blogs.html" if path.startswith("blogs") else path
-    nav = "".join(f'<a href="{up}{h}"{" aria-current=page" if h == here else ""}>{t}</a>' for h, t in NAV)
+    nav = "".join(f'<a href="{up}{h}"{" aria-current=page" if h == here else ""}>{t}</a>' for h, t in NAV if t != "News" or "News and views" in have)
     doc = f"""<!DOCTYPE html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(full)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canon}">
@@ -69,6 +69,8 @@ def simple(path, title, desc, md):
 
 
 posts = load()
+have = {p["topic"] for p in posts}
+BY = S["name"] + (", " + S["credentials"] if S.get("credentials") else "")
 shutil.rmtree(OUT, ignore_errors=True)
 shutil.copytree(ROOT / "static", OUT)
 (OUT / "CNAME").write_text(S["domain"] + "\n")
@@ -105,14 +107,17 @@ for p in posts:
     link = f"{URL}/blogs/{p['slug']}.html"
     mail = f'<p><a href="mailto:{e(S["email"])}?subject={quote(p["title"])}">Send your answer by email</a></p>' if S.get("email") else ""
     dl = f'<p><a class="btn" href="../{p["download"]}" download>{e(p["download_label"])}</a></p>' if p.get("download") else ""
+    src = "<h2>Sources</h2><ul>" + "".join(f'<li><a href="{e(u)}">{e(n)}</a>: {e(t)}</li>' for n, u, t in p["sources"]) + "</ul>" if p.get("sources") else ""
     others = [q for q in posts if q is not p][:3]
     more = f'<section class="more"><div class="in"><div class="top"><h2>More blogs</h2><a href="../blogs.html">See all blogs</a></div><div class="grid">{"".join(card(q, "../") for q in others)}</div></div></section>' if others else ""
     page(f"blogs/{p['slug']}.html", p["title"], p["summary"],
-         f'<div class="ahead"><div class="in"><p>{e(p["topic"])}, {nice(p["date"])}</p><h1>{e(p["title"])}</h1></div></div><div style="background:linear-gradient(var(--sky) 60%,#fff 60%)"><div class="leadimg" style="background:none"><img src="../images/{p["slug"]}.jpg" alt="{e(p["image_alt"])}" width="1200" height="630"></div></div>'
-         f'<article class="in body">{p["html"]}{dl}<div class="ask"><h2>Think it over</h2><p>{e(p["question"])}</p>{mail}<p><a href="https://wa.me/?text={quote(p["title"] + " " + link)}">Discuss this on WhatsApp</a></p></div><p class="note">Examples are made up and simplified. For education only, not professional advice.</p></article>{more}', p["slug"])
+         f'<div class="ahead"><div class="in"><p>{e(p["topic"])}, {nice(p["date"])}</p><h1>{e(p["title"])}</h1><p class="by">By {e(BY)}</p></div></div><div style="background:linear-gradient(var(--sky) 60%,#fff 60%)"><div class="leadimg" style="background:none"><img src="../images/{p["slug"]}.jpg" alt="{e(p["image_alt"])}" width="1200" height="630"></div></div>'
+         f'<article class="in body">{p["html"]}{src}{dl}<div class="ask"><h2>Think it over</h2><p>{e(p["question"])}</p>{mail}<p><a href="https://wa.me/?text={quote(p["title"] + " " + link)}">Discuss this on WhatsApp</a></p></div><p class="note">Examples are made up and simplified. Views are personal. For education only, not professional advice.</p></article>{more}', p["slug"])
 
 contact = f"\n\n## Contact\n\nEmail: [{S['email']}](mailto:{S['email']})" if S.get("email") else ""
-simple("about.html", "About this site", "What this site covers and how each blog works.", f"""This site explains the money side of running a business in India: pricing, tenders, cash flow, tax, deals and capital spending.
+simple("about.html", "About this site", "What this site covers and how each blog works.", f"""Written by **{BY}**.
+
+This site explains the money side of running a business in India: pricing, tenders, cash flow, tax, deals and capital spending.
 
 Each blog answers one question. It works through an example in rupees, lists common mistakes and ends with a checklist you can use.
 
