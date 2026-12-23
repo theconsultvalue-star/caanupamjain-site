@@ -89,7 +89,7 @@ page("index.html", S["name"], S["intro"],
      f'<div class="hero"><div class="in"><div class="txt"><h1>{e(S["tagline"])}</h1><p>{e(S["intro"])}</p><div class="acts"><a class="btn" href="blogs.html">Read the blogs</a><a class="btn line" href="#tool">Get the free tender sheet</a></div></div><img src="images/hero.jpg" alt="Blue glass towers rising from left to right like a growth chart" width="1400" height="1100"></div></div>'
      f'<section><div class="in"><div class="top"><h2>Latest blogs</h2><a href="blogs.html">See all blogs</a></div><div class="grid lead">{"".join(map(card, posts[:5]))}</div></div></section>'
      f'<section class="topics" id="topics"><div class="in"><h2>What you can learn here</h2><ul>{topics}</ul></div></section>'
-     f'<section class="tool" id="tool"><div class="in"><div><h2>Price your next tender with a free Excel sheet</h2><p>Enter your costs and past winning bids. The sheet shows your break-even price, your minimum price and a suggested bid.</p><div class="acts"><a class="btn" href="tender-pricing-and-price-to-win.xlsx" download>Download Excel sheet</a>'
+     f'<section class="tool" id="tool"><div class="in"><div><h2>Price your next tender with a free Excel sheet</h2><p>Enter your costs and past winning bids. The sheet shows your break-even price, your minimum price and a suggested bid.</p>' + ('<p>New: <a href="blogs/new-year-money-plan-2027.html">get the free 2027 money planner</a>.</p>' if any(p["slug"] == "new-year-money-plan-2027" for p in posts) else "") + '<div class="acts"><a class="btn" href="tender-pricing-and-price-to-win.xlsx" download>Download Excel sheet</a>'
      + (f'<a class="btn line" href="blogs/tender-price-to-win.html">See how it works</a>' if any(p["slug"] == "tender-price-to-win" for p in posts) else "") + f'</div></div>{PRICE}</div></section>'
      '<section class="how"><div class="in"><h2>Every blog helps you make one decision</h2><dl><div><dt>One question</dt><dd>Such as whether to buy a machine or bid for a tender.</dd></div><div><dt>A rupee example</dt><dd>The full working, so you can swap in your own numbers.</dd></div><div><dt>Common mistakes</dt><dd>What usually goes wrong, and what it costs.</dd></div><div><dt>A checklist</dt><dd>Steps you can use the same day.</dd></div></dl></div></section>')
 
@@ -106,6 +106,10 @@ for p in posts:
     link = f"{URL}/blogs/{p['slug']}.html"
     mail = f'<p><a href="mailto:{e(S["email"])}?subject={quote(p["title"])}">Send your answer by email</a></p>' if S.get("email") else ""
     dl = f'<p><a class="btn" href="../{p["download"]}" download>{e(p["download_label"])}</a></p>' if p.get("download") else ""
+    if p.get("downloads"):
+        box = '<div class="free"><h2>Free with this blog</h2><div class="acts">' + "".join(f'<a class="btn{" line" if i else ""}" href="../{f}" download>{e(t)}</a>' for i, (f, t) in enumerate(p["downloads"])) + "</div></div>"
+        p["html"] = p["html"].replace("<p>[[downloads]]</p>", box)
+        dl = box
     src = "<h2>Sources</h2><ul>" + "".join(f'<li><a href="{e(u)}">{e(n)}</a>: {e(t)}</li>' for n, u, t in p["sources"]) + "</ul>" if p.get("sources") else ""
     others = [q for q in posts if q is not p][:3]
     more = f'<section class="more"><div class="in"><div class="top"><h2>More blogs</h2><a href="../blogs.html">See all blogs</a></div><div class="grid">{"".join(card(q, "../") for q in others)}</div></div></section>' if others else ""

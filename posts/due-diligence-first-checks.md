@@ -1,6 +1,6 @@
 ---
 title: "Due diligence: what a buyer should check first"
-date: 2027-01-01
+date: 2027-01-06
 image_alt: "A magnifying glass held over a page of accounts"
 topic: Deals
 summary: A reported profit of ₹50 lakh can really be ₹28 lakh. At five times profit, that is ₹1.1 crore off the price.
