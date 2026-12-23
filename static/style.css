@@ -33,7 +33,7 @@ section{padding-block:76px}
 .post .meta{color:var(--soft);font-size:15.5px;margin-top:16px}.post h3{font-size:25px;margin:4px 0 8px}.post a:hover h3{color:var(--blue)}.post p{margin:0;color:#3a4964}
 .grid.lead .post:first-child{grid-column:span 2}.grid.lead .post:first-child h3{font-size:34px}
 .topics{background:var(--navy);color:#d4e1f6}.topics h2{color:#fff;margin-bottom:36px}
-.topics ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px}
+.topics ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 36px}
 .topics li{border-top:1px solid #35548a;padding:22px 0 30px}.topics h3{color:#fff;font-size:24px}.topics h3 a{color:#fff;text-decoration-color:#6f9be3}.topics p{margin:4px 0 0}
 .tool .in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:36px 72px;align-items:center}
 .tool p{margin:14px 0 26px;max-width:52ch}

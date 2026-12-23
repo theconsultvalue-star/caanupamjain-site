@@ -84,7 +84,7 @@ PRICE = f"""<div class="calc"><p>Example: what to bid on an ₹85 lakh tender</p
 <div class="m dn l" style="left:0">Break-even<b>₹74.83</b></div><div class="m dn" style="left:{pos(77.98)}">Minimum<b>₹77.98</b></div><div class="m dn" style="left:{pos(81.52)}">Highest past winner<b>₹81.52</b></div></div></div>"""
 
 have = {p["topic"] for p in posts}
-topics = "".join(f'<li><h3>{f"""<a href="blogs.html#{slug(t)}">{e(t)}</a>""" if t in have else e(t)}</h3><p>{e(d)}</p></li>' for t, d in S["topics"])
+topics = "".join(f'<li><h3>{f"""<a href="blogs.html#{slug(t)}">{e(t)}</a>""" if t in have else e(t)}</h3><p>{e(d)}</p></li>' for t, d in S["topics"]) + '<li><h3><a href="#tool">Free tools</a></h3><p>Excel sheets and checklists you can use today</p></li>'
 page("index.html", S["name"], S["intro"],
      f'<div class="hero"><div class="in"><div class="txt"><h1>{e(S["tagline"])}</h1><p>{e(S["intro"])}</p><div class="acts"><a class="btn" href="blogs.html">Read the blogs</a><a class="btn line" href="#tool">Get the free tender sheet</a></div></div><img src="images/hero.jpg" alt="Blue glass towers rising from left to right like a growth chart" width="1400" height="1100"></div></div>'
      f'<section><div class="in"><div class="top"><h2>Latest blogs</h2><a href="blogs.html">See all blogs</a></div><div class="grid lead">{"".join(map(card, posts[:5]))}</div></div></section>'
@@ -118,7 +118,7 @@ for p in posts:
          f'<article class="in body">{p["html"]}{src}{dl}<div class="ask"><h2>Think it over</h2><p>{e(p["question"])}</p>{mail}<p><a href="https://wa.me/?text={quote(p["title"] + " " + link)}">Discuss this on WhatsApp</a></p></div><p class="note">Examples are made up and simplified. Views are personal. For education only, not professional advice.</p></article>{more}', p["slug"])
 
 contact = f"\n\n## Contact\n\nEmail: [{S['email']}](mailto:{S['email']})" if S.get("email") else ""
-simple("about.html", "About this site", "What this site covers and how each blog works.", f"""This site explains the money side of running a business in India: pricing, tenders, cash flow, tax, deals and capital spending.
+simple("about.html", "About this site", "What this site covers and how each blog works.", f"""This site explains money in plain words for people who earn a salary or run a business in India. It covers tax, savings, loans, pricing, tenders, cash flow, deals and capital spending.
 
 Each blog answers one question. It works through an example in rupees, lists common mistakes and ends with a checklist you can use.
 
