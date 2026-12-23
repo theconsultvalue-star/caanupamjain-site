@@ -1,2 +1,5 @@
 _site/
 __pycache__/
+_app/
+node_modules/
+tools/pictures/out/
