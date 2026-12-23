@@ -18,3 +18,4 @@ Educational blog for salaried people and business owners in India. Static site: 
 - No self-praise, client claims, testimonials or invitations to hire. Education only.
 - Never put passwords, keys or private details here. This project is public.
 - Commit as `theconsultvalue-star <327375468+theconsultvalue-star@users.noreply.github.com>` and push to `main`.
+- Do not change anything that already works. The domain also runs other live services. Never change nameservers, DNS records or hosting settings unless the owner approves that exact change, after you have listed everything that uses the domain and what could stop working.
