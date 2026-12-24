@@ -13,6 +13,9 @@ slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 nice = lambda d: f"{d.day} {d:%B %Y}"
 
 
+import hashlib
+CSSV = hashlib.md5(open("static/style.css", "rb").read()).hexdigest()[:8]  # new link when the design changes
+
 def load():
     posts = []
     for f in sorted((ROOT / "posts").glob("*.md")):
@@ -50,7 +53,7 @@ def page(path, title, desc, main, image="hero"):
 <link rel="alternate" type="application/rss+xml" title="{e(S['name'])}" href="{URL}/feed.xml">
 <link rel="preload" href="{up}fonts/anek-latin-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{up}fonts/mukta-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="{up}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{up}style.css"></head><body>
+<link rel="icon" href="{up}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{up}style.css?v={CSSV}"></head><body>
 <header><div class="in bar"><a class="name" href="{up}index.html"><img src="{up}favicon.svg" alt="" width="44" height="44"><span>{e(S['name'])}<small>{e(S['domain'])}</small></span></a><nav aria-label="Main">{nav}</nav><a class="btn" href="{up}blogs.html">Read the blogs</a></div></header>
 <main>{main}</main>
 <footer><div class="in"><div><strong>{e(S['name'])}</strong><p>Blogs and tools here are for education only and are not professional advice.</p></div><nav aria-label="Footer"><a href="{up}blogs.html">Blogs</a><a href="{up}about.html">About</a><a href="{up}disclaimer.html">Disclaimer</a><a href="{up}privacy.html">Privacy</a><a href="{up}feed.xml">RSS feed</a></nav></div></footer>
