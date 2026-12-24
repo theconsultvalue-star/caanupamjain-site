@@ -27,7 +27,7 @@ def load():
             sys.exit(f"{f.name}: every blog needs a picture. Add static/images/{f.stem}.jpg (1200 x 630)")
         if not p.get("image_alt"):
             sys.exit(f"{f.name}: add image_alt, one line describing the picture")
-        h = markdown.markdown(body, extensions=["tables", "sane_lists", "md_in_html"])
+        h = markdown.markdown(body, extensions=["tables", "sane_lists", "md_in_html", "toc"])
         p["html"] = h.replace("₹ lakh", "₹&nbsp;lakh").replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
         posts.append(p)
     return sorted(posts, key=lambda p: (p["date"], p["slug"]), reverse=True)
@@ -111,11 +111,14 @@ for p in posts:
         p["html"] = p["html"].replace("<p>[[downloads]]</p>", box)
         dl = box
     src = '<p class="src">Facts checked from: ' + ", ".join(f'<a href="{e(u)}" title="{e(t)}">{e(n)}</a>' for n, u, t in p["sources"]) + "</p>" if p.get("sources") else ""
+    heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', p["html"])
+    toc = '<details class="toc"><summary>What is in this blog</summary><ol>' + "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in heads) + "</ol></details>" if len(heads) > 4 else ""
+    mins = max(2, round(len(re.sub(r"<[^>]+>", " ", p["html"]).split()) / 180))
     others = [q for q in posts if q is not p][:3]
     more = f'<section class="more"><div class="in"><div class="top"><h2>More blogs</h2><a href="../blogs.html">See all blogs</a></div><div class="grid">{"".join(card(q, "../") for q in others)}</div></div></section>' if others else ""
     page(f"blogs/{p['slug']}.html", p["title"], p["summary"],
-         f'<div class="ahead"><div class="in"><p>{e(p["topic"])}, {nice(p["date"])}</p><h1>{e(p["title"])}</h1></div></div><div style="background:linear-gradient(var(--sky) 60%,#fff 60%)"><div class="leadimg" style="background:none"><img src="../images/{p["slug"]}.jpg" alt="{e(p["image_alt"])}" width="1200" height="630"></div></div>'
-         f'<article class="in body">{p["html"]}{dl}<div class="ask"><h2>Think it over</h2><p>{e(p["question"])}</p>{mail}<p><a href="https://wa.me/?text={quote(p["title"] + " " + link)}">Discuss this on WhatsApp</a></p></div><p class="note">Examples are made up and simplified. Views are personal. For education only, not professional advice.</p>{src}</article>{more}', p["slug"])
+         f'<div class="ahead"><div class="in"><p>{e(p["topic"])}, {nice(p["date"])}, {mins} minute read</p><h1>{e(p["title"])}</h1><p class="lede">{e(p["summary"])}</p></div></div><div style="background:linear-gradient(var(--sky) 60%,var(--paper) 60%)"><div class="leadimg" style="background:none"><img src="../images/{p["slug"]}.jpg" alt="{e(p["image_alt"])}" width="1200" height="630"></div></div>'
+         f'<article class="in body">{toc}{p["html"]}{dl}<div class="ask"><h2>Think it over</h2><p>{e(p["question"])}</p>{mail}<p><a href="https://wa.me/?text={quote(p["title"] + " " + link)}">Discuss this on WhatsApp</a></p></div><p class="note">Examples are made up and simplified. Views are personal. For education only, not professional advice.</p>{src}</article>{more}', p["slug"])
 
 contact = f"\n\n## Contact\n\nEmail: [{S['email']}](mailto:{S['email']})" if S.get("email") else ""
 simple("about.html", "About this site", "What this site covers and how each blog works.", f"""This site explains money in plain words for people who earn a salary or run a business in India. It covers tax, savings, loans, pricing, tenders, cash flow, deals and capital spending.
