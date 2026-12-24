@@ -99,7 +99,7 @@ page("index.html", S["name"], S["intro"],
 used = [t for t, _ in S["topics"] if t in have]
 buttons = '<button type="button" data-t="" aria-pressed="true">All</button>' + "".join(f'<button type="button" data-t="{slug(t)}" aria-pressed="false">{e(t)}</button>' for t in used)
 page("blogs.html", "Blogs", "All blogs on starting, running and growing a business.",
-     f'<div class="phead"><div class="in"><h1>Blogs</h1><p>New blogs every Monday, Wednesday and Friday.</p></div></div><section style="padding-top:44px"><div class="in"><div class="filter" role="group" aria-label="Filter by topic">{buttons}</div><div class="grid">{"".join(map(card, posts))}</div></div></section>'
+     f'<div class="phead"><div class="in"><h1>Blogs</h1><p>New blogs every week.</p></div></div><section style="padding-top:44px"><div class="in"><div class="filter" role="group" aria-label="Filter by topic">{buttons}</div><div class="grid">{"".join(map(card, posts))}</div></div></section>'
      """<script>
 const bs=[...document.querySelectorAll('.filter button')],show=t=>{if(!bs.some(b=>b.dataset.t===t))t='';bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));document.querySelectorAll('.post').forEach(p=>p.hidden=!!t&&p.dataset.topic!==t)};
 bs.forEach(b=>b.onclick=()=>show(b.dataset.t));const go=()=>show(location.hash.slice(1));addEventListener('hashchange',go);go();
@@ -128,7 +128,7 @@ simple("about.html", "About this site", "What this site covers and how each blog
 
 Each blog answers one question. It works through an example in rupees, lists common mistakes and ends with a checklist you can use.
 
-New blogs are planned for every Monday, Wednesday and Friday.{contact}""")
+New blogs every week.{contact}""")
 simple("disclaimer.html", "Disclaimer", "Terms on which the blogs are offered.", """The blogs, examples and spreadsheets on this site are for general education. They are not accounting, tax, legal or investment advice, and reading them does not create a professional relationship.
 
 Laws and rates change, and every business is different. Check the current law and take advice on your own facts before you act.
