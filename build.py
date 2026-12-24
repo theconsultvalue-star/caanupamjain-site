@@ -110,12 +110,12 @@ for p in posts:
         box = '<div class="free"><h2>Free with this blog</h2><div class="acts">' + "".join(f'<a class="btn{" line" if i else ""}" href="../{f}" download>{e(t)}</a>' for i, (f, t) in enumerate(p["downloads"])) + "</div></div>"
         p["html"] = p["html"].replace("<p>[[downloads]]</p>", box)
         dl = box
-    src = "<h2>Sources</h2><ul>" + "".join(f'<li><a href="{e(u)}">{e(n)}</a>: {e(t)}</li>' for n, u, t in p["sources"]) + "</ul>" if p.get("sources") else ""
+    src = '<p class="src">Facts checked from: ' + ", ".join(f'<a href="{e(u)}" title="{e(t)}">{e(n)}</a>' for n, u, t in p["sources"]) + "</p>" if p.get("sources") else ""
     others = [q for q in posts if q is not p][:3]
     more = f'<section class="more"><div class="in"><div class="top"><h2>More blogs</h2><a href="../blogs.html">See all blogs</a></div><div class="grid">{"".join(card(q, "../") for q in others)}</div></div></section>' if others else ""
     page(f"blogs/{p['slug']}.html", p["title"], p["summary"],
          f'<div class="ahead"><div class="in"><p>{e(p["topic"])}, {nice(p["date"])}</p><h1>{e(p["title"])}</h1></div></div><div style="background:linear-gradient(var(--sky) 60%,#fff 60%)"><div class="leadimg" style="background:none"><img src="../images/{p["slug"]}.jpg" alt="{e(p["image_alt"])}" width="1200" height="630"></div></div>'
-         f'<article class="in body">{p["html"]}{src}{dl}<div class="ask"><h2>Think it over</h2><p>{e(p["question"])}</p>{mail}<p><a href="https://wa.me/?text={quote(p["title"] + " " + link)}">Discuss this on WhatsApp</a></p></div><p class="note">Examples are made up and simplified. Views are personal. For education only, not professional advice.</p></article>{more}', p["slug"])
+         f'<article class="in body">{p["html"]}{dl}<div class="ask"><h2>Think it over</h2><p>{e(p["question"])}</p>{mail}<p><a href="https://wa.me/?text={quote(p["title"] + " " + link)}">Discuss this on WhatsApp</a></p></div><p class="note">Examples are made up and simplified. Views are personal. For education only, not professional advice.</p>{src}</article>{more}', p["slug"])
 
 contact = f"\n\n## Contact\n\nEmail: [{S['email']}](mailto:{S['email']})" if S.get("email") else ""
 simple("about.html", "About this site", "What this site covers and how each blog works.", f"""This site explains money in plain words for people who earn a salary or run a business in India. It covers tax, savings, loans, pricing, tenders, cash flow, deals and capital spending.
