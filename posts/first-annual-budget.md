@@ -22,6 +22,18 @@ A budget is a plan with numbers. Yours can fit on one page, and a simple one you
 
 Sales fall by 10%, but profit falls by 40%. Materials shrink with sales, while rent and salaries do not. The second column is the most useful part of the page, because it shows how much room you have.
 
+## How far can sales fall?
+
+Fixed costs of ₹36 lakh ÷ 40% gross margin = **₹90 lakh**. That is your break-even. Planned sales are ₹120 lakh, so you have 25% of room.
+
+| Sales, ₹ lakh | Gross profit | Profit |
+| ---: | ---: | ---: |
+| 120 (plan) | 48.0 | 12.0 |
+| 108 (−10%) | 43.2 | 7.2 |
+| 102 (−15%) | 40.8 | 4.8 |
+| 96 (−20%) | 38.4 | 2.4 |
+| 90 (−25%) | 36.0 | 0.0 |
+
 ## How to build yours
 
 1. **Start with units, not hope.** Customers × orders × average bill gives sales.
@@ -29,6 +41,32 @@ Sales fall by 10%, but profit falls by 40%. Materials shrink with sales, while r
 3. **List fixed costs from bank statements,** not from memory.
 4. **Split the year into months.** Few businesses sell evenly all year.
 5. **Add a weak-sales column.** Decide now what you would cut first.
+
+## Use it every month
+
+The budget earns its keep when you ask why the actual figures differ. One month, in ₹ lakh:
+
+| Line | Plan | Actual | Difference |
+| --- | ---: | ---: | ---: |
+| Sales | 10.0 | 9.2 | (0.8) |
+| Materials | (6.0) | (5.9) | 0.1 |
+| Fixed costs | (3.0) | (3.1) | (0.1) |
+| **Profit** | **1.0** | **0.2** | **(0.8)** |
+
+Materials look fine, because they are below plan. They are not. Split the ₹0.8 lakh by cause:
+
+| Cause | Working | ₹ lakh |
+| --- | --- | ---: |
+| Lower sales | 0.8 × 40% | 0.32 |
+| Higher material use or price | 5.9 − (60% of 9.2) | 0.38 |
+| Higher fixed costs | 3.1 − 3.0 | 0.10 |
+| **Total** | | **0.80** |
+
+The biggest problem is materials, not sales. Without this split, you would have chased the wrong one.
+
+## Profit is not cash
+
+Keep a second small table for cash. Loan repayments, tax, GST, new equipment and your own drawings leave the bank but do not appear in the profit lines above.
 
 ## Common mistakes
 

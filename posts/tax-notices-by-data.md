@@ -34,6 +34,28 @@ A trader reports sales of ₹92 lakh in the income-tax return, while GST returns
 
 With this note ready, the reply takes a day. Without it, the same reply takes weeks.
 
+## What gets compared with what
+
+| Record 1 | Record 2 | A common harmless reason for a gap |
+| --- | --- | --- |
+| GSTR-1 sales | GSTR-3B sales | Invoice shown in a different month |
+| Credit claimed in GSTR-3B | Credit shown in GSTR-2B | Supplier filed late |
+| Sales in GST returns | Sales in the income-tax return | Advances, sale of assets, year-end timing |
+| Income in your return | Annual Information Statement (AIS) | The same income reported twice |
+| E-way bills | Invoices | Goods sent for job work or returned |
+
+Not every gap is harmless. If the difference is a real mistake, correct it and pay early. Interest grows every month.
+
+## How to lay out the reply
+
+1. **The question:** the exact figure, period and section in the notice.
+2. **Short answer:** agreed, partly agreed or not agreed.
+3. **The table:** both figures and each reason, adding up to the full gap.
+4. **Proof:** number every document and mention that number in the table.
+5. **The request:** what you want the officer to do.
+
+If the reasons explain ₹2.6 lakh of a ₹3 lakh gap, say so. Do not force the last ₹40,000 to fit.
+
 <div class="view" markdown="1">
 ## My view
 

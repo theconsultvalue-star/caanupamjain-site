@@ -32,7 +32,30 @@ Your accounts assistant earns ₹25,000 a month for about 208 hours, or roughly 
 | Less: 8 hours spent checking its work | (960) |
 | **Net saving** | **2,340** |
 
+**Break-even:** the tool costs ₹1,500, which equals 12.5 hours. Add 8 hours of checking. It must save more than **20.5 hours a month** before you gain anything.
+
 The checking line matters most. If someone must redo everything, there is no saving.
+
+## Which job first?
+
+| Job | Easy to check? | Harm if wrong | Start here? |
+| --- | --- | --- | --- |
+| Reading purchase bills into a sheet | Yes, against the bill | Low | Yes |
+| Payment reminder messages | Yes, read before sending | Low | Yes |
+| First draft of a letter or quotation | Yes | Medium | Yes, with a review |
+| Matching bank entries | Partly | Medium | Later |
+| Tax advice or return filing | No | High | No |
+
+Pick a job that is dull, frequent and quick to check.
+
+## A 30-day test
+
+1. **Week 1:** time the job done by hand. Note the hours and the errors.
+2. **Week 2:** run the tool beside the old method. Compare every item.
+3. **Week 3:** use the tool, and check every item.
+4. **Week 4:** add up the hours, errors and cost. Then keep it or drop it.
+
+Suppose 400 bills are read and 12 have a wrong figure. That is 3%. It sounds small, but one wrong GST number or amount can block a credit. This is why the checker stays.
 
 <div class="view" markdown="1">
 ## My view

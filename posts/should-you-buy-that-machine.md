@@ -10,7 +10,7 @@ A machine is worth buying if the cash it brings in is worth more than the cash y
 
 ## The example
 
-A machine costs ₹20 lakh and saves ₹6 lakh a year for five years. You can then sell it for ₹2 lakh. Your money costs you 12% a year. Tax is left out to keep this simple.
+A machine costs ₹20 lakh and saves ₹6 lakh a year for five years. You can then sell it for ₹2 lakh. Your money costs you 12% a year. Tax comes in at the end.
 
 ## Test 1: Payback
 
@@ -29,6 +29,19 @@ Money received later is worth less than money today. NPV converts every future a
 
 NPV is positive, so the machine earns more than your 12% cost of money.
 
+Here is the same sum year by year, in ₹ lakh:
+
+| Year | Cash | Factor at 12% | Today's value | Running total |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | (20.0) | 1.0000 | (20.00) | (20.00) |
+| 1 | 6.0 | 0.8929 | 5.36 | (14.64) |
+| 2 | 6.0 | 0.7972 | 4.78 | (9.86) |
+| 3 | 6.0 | 0.7118 | 4.27 | (5.59) |
+| 4 | 6.0 | 0.6355 | 3.81 | (1.78) |
+| 5 | 8.0, with resale | 0.5674 | 4.54 | 2.76 |
+
+After allowing for time, the money comes back only in year five, not in 3.3 years.
+
 ## Test 3: Internal rate of return (IRR)
 
 IRR is the yearly return the machine earns. Here it is about **17.2%**, against a cost of money of 12%. In Excel, use `=NPV()` and `=IRR()` for both tests.
@@ -36,6 +49,27 @@ IRR is the yearly return the machine earns. Here it is about **17.2%**, against 
 ## Now try to break it
 
 Suppose the saving is ₹5 lakh a year instead of ₹6 lakh. NPV becomes about −₹0.84 lakh. A shortfall of one-sixth turns a good purchase into a bad one, so check the savings figure harder than anything else.
+
+| What changes | NPV, ₹ lakh | IRR | Buy? |
+| --- | ---: | ---: | --- |
+| Nothing | 2.76 | 17.2% | Yes |
+| Saving falls 10% | 0.60 | 13.2% | Barely |
+| Saving falls 20% | (1.56) | 8.9% | No |
+| Machine lasts 4 years, not 5 | (0.50) | 10.8% | No |
+| Cost of money is 15% | 1.11 | 17.2% | Yes |
+
+The lowest yearly saving that still works is about **₹5.23 lakh**. Ask yourself one question: how sure am I of that figure?
+
+## What tax does
+
+Tax takes part of the saving, but depreciation gives some back. With tax at 25% and depreciation at 15% on the falling balance:
+
+| | Before tax | After tax |
+| --- | ---: | ---: |
+| Cash in year 1 | ₹6.00 lakh | ₹5.25 lakh |
+| IRR | 17.2% | 10.9% |
+
+Compare like with like. A 12% loan costs about 9% after tax, because interest reduces your tax. So 10.9% against 9% is still a yes, but a much closer one. This leaves out tax on the resale.
 
 ## Common mistakes
 
